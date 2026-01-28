@@ -302,7 +302,9 @@ class PasskeyCredentialHelper {
       pubKeyCredParams: List<Map<String, dynamic>>.from(
         optionsData['pubKeyCredParams'] ?? [],
       ),
-      authenticatorSelection: optionsData['authenticatorSelection'] as Map<String, dynamic>?,
+      authenticatorSelection: optionsData['authenticatorSelection'] != null
+          ? Map<String, dynamic>.from(optionsData['authenticatorSelection'])
+          : null,
       timeout: optionsData['timeout'] ?? 60000,
     );
 

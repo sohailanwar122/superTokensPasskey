@@ -1,10 +1,10 @@
+import 'package:demo_app/auth/response/auth_responses.dart';
 import 'package:flutter/foundation.dart';
-import 'auth_constants.dart';
-import 'auth_responses.dart';
-import 'auth_helpers.dart';
+import '../../constant/auth_constants.dart';
+import '../network/auth_helpers.dart';
 
 /// Service for email/password authentication
-/// 
+///
 /// Handles traditional username/password authentication flows:
 /// - User registration (signup)
 /// - User login (signin)
@@ -15,11 +15,11 @@ class EmailPasswordAuthService {
   // ============================================================================
 
   /// Sign up a new user with email and password
-  /// 
+  ///
   /// [email] - User's email address
-  /// [password] - User's password  
+  /// [password] - User's password
   /// [additionalFields] - Optional fields like name, age, etc.
-  /// 
+  ///
   /// Example:
   /// ```dart
   /// final response = await service.signUp(
@@ -58,13 +58,13 @@ class EmailPasswordAuthService {
   }
 
   /// Sign in an existing user with email and password
-  /// 
+  ///
   /// [email] - User's email address
   /// [password] - User's password
-  /// 
+  ///
   /// Returns [SignInResponse] with user data and status
   /// Session tokens are automatically handled via HTTP-only cookies
-  /// 
+  ///
   /// Example:
   /// ```dart
   /// final response = await service.signIn("user@example.com", "password123");
@@ -98,14 +98,14 @@ class EmailPasswordAuthService {
   }
 
   /// Check if an email already exists in the system
-  /// 
+  ///
   /// Useful for:
   /// - Pre-signup validation
   /// - Showing "email already taken" errors
   /// - Preventing duplicate accounts
-  /// 
+  ///
   /// [email] - Email address to check
-  /// 
+  ///
   /// Example:
   /// ```dart
   /// final response = await service.checkEmailExists("user@example.com");

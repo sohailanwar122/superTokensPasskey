@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:developer';
+import 'package:demo_app/auth/response/auth_responses.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
-import 'auth_constants.dart';
-import 'auth_responses.dart';
+import '../../constant/auth_constants.dart';
 
 /// Helper methods for SuperTokens authentication
 class AuthHelpers {

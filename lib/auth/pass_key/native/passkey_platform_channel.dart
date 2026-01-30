@@ -33,6 +33,7 @@ class PasskeyPlatformChannel {
       final String result = await _channel.invokeMethod('getCredential', {
         'requestJson': requestJson,
       });
+      log('getCredential method channel: $requestJson');
       return result;
     } on PlatformException catch (e) {
       throw PasskeyException(

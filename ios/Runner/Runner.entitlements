@@ -6,7 +6,7 @@
 	<true/>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
-		<string>webcredentials:192.168.88.41</string>
+		<string>localhost</string>
 	</array>
 </dict>
 </plist>

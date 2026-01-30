@@ -18,6 +18,8 @@ import AuthenticationServices
     passkeyChannel.setMethodCallHandler { [weak self] (call, result) in
       guard let self = self else { return }
       
+      NSLog("[iOS Passkey] Received method call: \(call.method)")
+      
       switch call.method {
       case "createCredential":
         if let args = call.arguments as? [String: Any],
@@ -73,6 +75,7 @@ import AuthenticationServices
       }
       
       // Create the registration request
+      NSLog("[iOS Passkey] Creating registration request for RP ID: \(rpId)")
       let platformProvider = ASAuthorizationPlatformPublicKeyCredentialProvider(relyingPartyIdentifier: rpId)
       
       let registrationRequest = platformProvider.createCredentialRegistrationRequest(
@@ -190,7 +193,10 @@ class PasskeyRegistrationDelegate: NSObject, ASAuthorizationControllerDelegate, 
   }
   
   func authorizationController(controller: ASAuthorizationController, didCompleteWithError error: Error) {
-    print("[iOS Passkey] Registration failed: \(error.localizedDescription)")
+    NSLog("[iOS Passkey] Registration failed with error: \(error.localizedDescription)")
+    if let authError = error as? ASAuthorizationError {
+      NSLog("[iOS Passkey] ASAuthorizationError code: \(authError.code.rawValue)")
+    }
     
     if let authError = error as? ASAuthorizationError {
       switch authError.code {

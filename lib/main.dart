@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:demo_app/auth/supertokens_service.dart';
 import 'package:supertokens_flutter/supertokens.dart';
 
-
 void main() {
   // Initialize SuperTokens
   // TODO: Replace with your actual SuperTokens API domain
@@ -10,7 +9,7 @@ void main() {
     apiDomain: "https://supertokens-api-dev.ozqr.dev",
     apiBasePath: "/auth",
   );
-  
+
   runApp(const MyApp());
 }
 
@@ -34,19 +33,20 @@ class SuperTokensAuthDemoPage extends StatefulWidget {
   const SuperTokensAuthDemoPage({super.key});
 
   @override
-  State<SuperTokensAuthDemoPage> createState() => _SuperTokensAuthDemoPageState();
+  State<SuperTokensAuthDemoPage> createState() =>
+      _SuperTokensAuthDemoPageState();
 }
 
 class _SuperTokensAuthDemoPageState extends State<SuperTokensAuthDemoPage> {
   // Auth service now uses constants from AuthConstants
   // Update lib/auth/auth_constants.dart to change API domain
   final SuperTokensAuthService _authService = SuperTokensAuthService();
-  
+
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _usernameController = TextEditingController();
   final TextEditingController _nameController = TextEditingController();
-  
+
   bool _isLoading = false;
   String _message = '';
   bool _showPasskeyUI = true; // Set to true to always show passkey UI
@@ -76,9 +76,13 @@ class _SuperTokensAuthDemoPageState extends State<SuperTokensAuthDemoPage> {
     try {
       // Add additional fields if needed
       final additionalFields = name.isNotEmpty ? {'name': name} : null;
-      
-      final response = await _authService.signUp(email, password, additionalFields: additionalFields);
-      
+
+      final response = await _authService.signUp(
+        email,
+        password,
+        additionalFields: additionalFields,
+      );
+
       if (response.status == 'OK') {
         setState(() {
           _message = 'Sign up successful! User ID: ${response.user?['id']}';
@@ -121,7 +125,7 @@ class _SuperTokensAuthDemoPageState extends State<SuperTokensAuthDemoPage> {
 
     try {
       final response = await _authService.signIn(email, password);
-      
+
       if (response.status == 'OK') {
         setState(() {
           _message = 'Sign in successful! User ID: ${response.user?['id']}';
@@ -163,10 +167,11 @@ class _SuperTokensAuthDemoPageState extends State<SuperTokensAuthDemoPage> {
 
     try {
       final response = await _authService.checkEmailExists(email);
-      
+
       if (response.status == 'OK') {
         setState(() {
-          _message = 'Email ${response.exists == true ? 'already exists' : 'is available'}';
+          _message =
+              'Email ${response.exists == true ? 'already exists' : 'is available'}';
         });
       } else {
         setState(() {
@@ -347,7 +352,10 @@ class _SuperTokensAuthDemoPageState extends State<SuperTokensAuthDemoPage> {
               ),
               if (_showPasskeyUI) ...[
                 const SizedBox(height: 24),
-                const Text('Passkey Authentication', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                const Text(
+                  'Passkey Authentication',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
                 const SizedBox(height: 16),
                 ElevatedButton(
                   onPressed: _isLoading ? null : _handleRegisterPasskey,
@@ -366,9 +374,7 @@ class _SuperTokensAuthDemoPageState extends State<SuperTokensAuthDemoPage> {
               const SizedBox(height: 24),
               ElevatedButton(
                 onPressed: _isLoading ? null : _handleLogout,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.red,
-                ),
+                style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
                 child: _isLoading
                     ? const CircularProgressIndicator()
                     : const Text('Logout'),
@@ -377,7 +383,8 @@ class _SuperTokensAuthDemoPageState extends State<SuperTokensAuthDemoPage> {
               Text(
                 _message,
                 style: TextStyle(
-                  color: _message.contains('error') || _message.contains('failed')
+                  color:
+                      _message.contains('error') || _message.contains('failed')
                       ? Colors.red
                       : Colors.green,
                 ),
